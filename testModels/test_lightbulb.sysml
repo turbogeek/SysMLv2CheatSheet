@@ -15,7 +15,7 @@ package LightbulbSystem {
     }
     
     package LogicalArchitecture {
-        import Requirements::*;
+        private import Requirements::*;
         
         part def LightSource {
             satisfy 'Provide Illumination';
@@ -31,7 +31,7 @@ package LightbulbSystem {
     }
     
     package PhysicalArchitecture {
-        import LogicalArchitecture::*;
+        private import LogicalArchitecture::*;
         
         part def LEDArray;
         part def ACtoDCDriver;
@@ -43,8 +43,8 @@ package LightbulbSystem {
     }
     
     package Allocations {
-        import LogicalArchitecture::*;
-        import PhysicalArchitecture::*;
+        private import LogicalArchitecture::*;
+        private import PhysicalArchitecture::*;
         
         allocate physicalLightbulb.leds to logicalLightbulb.light;
         allocate physicalLightbulb.driver to logicalLightbulb.power;
